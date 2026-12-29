@@ -1,0 +1,23 @@
+import numpy as np
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+X = np.array([
+    [1, 1],  # Email 1
+    [1, 0],  # Email 2
+    [0, 0],  # Email 3
+    [0, 1]   # Email 4
+])
+
+y = np.array([1, 1, 0, 0])
+
+model = LogisticRegression().fit(X, y)
+
+y_pred = model.predict(X)
+
+accuracy = accuracy_score(y, y_pred)
+cm = confusion_matrix(y, y_pred)
+
+print("Predictions (1=Spam, 0=Not Spam):", y_pred)
+print(f"Accuracy: {accuracy * 100:.0f}%")
+print("Confusion Matrix:\n", cm)
